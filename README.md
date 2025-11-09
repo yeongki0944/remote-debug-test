@@ -108,13 +108,19 @@ dlv exec ./app-debug --headless --listen=:2345 --api-version=2 --accept-multicli
 {
     "version": "0.2.0",
     "configurations": [
+        
         {
             "name": "Connect to EC2 Remote Debug",
             "type": "go",
             "request": "attach",
             "mode": "remote",
-            "remotePath": "/home/ec2-user/remote-debug-test",
-            "host": "YOUR_EC2_PUBLIC_IP",
+            "substitutePath": [
+                {
+                    "from": "/Users/yeongki/Downloads/remote-debug-test",
+                    "to": "/home/ec2-user/remote-debug-test"
+                }
+            ],
+            "host": "43.203.221.112",
             "port": 2345
         }
     ]
